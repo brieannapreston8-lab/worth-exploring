@@ -601,7 +601,9 @@
           { label: "Editorial/Aesthetic: What looks or sounds right.", value: "editorial" },
           { label: "Analytical: What the data says is the most rigorous path.", value: "analytical" },
           { label: "Interpersonal: How to resolve human tension or protect morale.", value: "interpersonal" },
-          { label: "Strategic: Where to allocate resources for maximum leverage.", value: "strategic" }
+          { label: "Strategic: Where to allocate resources for maximum leverage.", value: "strategic" },
+          { label: "I enjoy making a different kind of decision.", value: "other" },
+          { label: "I haven’t had enough chances to know which decisions I enjoy making.", value: "unsure", exclusive: true }
         ]
       },
 
@@ -719,6 +721,7 @@
             }`;
 
           btn.innerText = opt.label;
+          btn.setAttribute('aria-pressed', String(isSelected));
 
           btn.onclick = () => {
 
@@ -734,13 +737,26 @@
 
                 curr = curr.filter(v => v !== opt.value);
 
-              } else if (!q.max || curr.length < q.max) {
+              } else if (opt.exclusive) {
 
-                curr.push(opt.value);
+                curr = [opt.value];
 
+              } else {
+
+                curr = curr.filter(value => !q.options.some(option =>
+                  option.value === value && option.exclusive
+                ));
+
+                if (!q.max || curr.length < q.max) {
+                  curr.push(opt.value);
+                }
               }
 
               answers[q.id] = curr;
+
+              if (q.id === 'decision_types' && !curr.includes('other')) {
+                delete answers.decision_example;
+              }
             }
 
             renderQuestion();
@@ -748,6 +764,20 @@
 
           area.appendChild(btn);
         });
+
+        if (q.id === 'decision_types' && (answers[q.id] || []).includes('other')) {
+          const label = document.createElement('label');
+          label.className = 'block space-y-2 text-sm text-stone-600';
+          label.append('What’s an example? (Optional)');
+
+          renderInputForQuestion({
+            id: 'decision_example',
+            type: 'text',
+            placeholder: 'e.g., Deciding where shared supplies should go.'
+          }, label);
+
+          area.appendChild(label);
+        }
 
       } else if (q.type === 'text') {
 

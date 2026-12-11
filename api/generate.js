@@ -880,7 +880,7 @@ Interpret the raw answer IDs using these meanings:
 - movie_credits: preferred contribution style. builder = creates behind the scenes; storyteller = communicates publicly; fixer = solves critical problems; instigator = initiates questions and mobilizes people.
 - why_care: primary source of meaning. craft = quality/beauty; human = helping individuals; system = improving structures/fairness; discovery = finding or understanding something new.
 - permanent_delete: a responsibility the user wants removed from future work. Treat this as negative evidence.
-- decision_types: forms of judgment or responsibility the user enjoys exercising.
+- decision_types: forms of judgment or responsibility the user enjoys exercising. Ignore this field as evidence of a preference if it contains unsure. Treat other as a preference outside the listed options. Use decision_example only if decision_types includes other without unsure. If the example is missing, leave the kind of decision open. Describe a supplied example in the user's terms without forcing it into the listed categories or inferring competence.
 - practical_floor: the user's most important current non-negotiable constraint. Treat this as a hard filter, not merely a preference.
 - shadow_tradeoffs: disadvantages the user is genuinely willing to tolerate right now in exchange for other benefits.
 - additional_context: optional user-supplied context about something the structured questionnaire did not capture. Use it to clarify or correct interpretation, not to create unsupported competence claims or let a single statement dominate the report.
